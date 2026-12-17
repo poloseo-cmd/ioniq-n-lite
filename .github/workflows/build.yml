@@ -1,0 +1,31 @@
+name: Construire IONIQ N Lite
+on:
+  push: { branches: [main] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: build, cancel-in-progress: true }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Compiler (APK non signé, signé ensuite hors de GitHub)
+        env: { NLITE_KEY: '${{ secrets.NLITE_KEY }}' }
+        run: |
+          set -o pipefail
+          if [ -z "$NLITE_KEY" ]; then echo "Secret NLITE_KEY absent : la page ne pourra pas être lue" | tee -a /tmp/build.log; fi
+          gradle --no-daemon --console=plain :app:assembleRelease 2>&1 | tee /tmp/build.log || echo "ECHEC" >> /tmp/build.log
+      - name: Publier sur la branche « builds » (APK + journal)
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp /tmp/build.log /tmp/out/build.log || true
+          cp app/build/outputs/apk/release/app-release-unsigned.apk /tmp/out/IONIQ-N-Lite-unsigned.apk 2>/dev/null || true
+          echo "${GITHUB_SHA}" > /tmp/out/SOURCE_SHA
+          cd /tmp/out && git init -q && git checkout -q -b builds
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          git add -A && git commit -qm "build ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds

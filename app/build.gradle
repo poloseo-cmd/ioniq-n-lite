@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.ioniq6.aa'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.ioniq6.nlite'
+    minSdk 24
+    targetSdk 34
+    versionCode 6
+    versionName '1.5'
+    buildConfigField 'String', 'NK', '"' + (System.getenv('NLITE_KEY') ?: '') + '"'
+  }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
+  buildFeatures { buildConfig true }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  lint { checkReleaseBuilds false; abortOnError false }
+}
+dependencies {
+  implementation 'androidx.media:media:1.7.0'
+  implementation 'androidx.core:core:1.13.1'
+}
