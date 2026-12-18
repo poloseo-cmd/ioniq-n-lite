@@ -14,15 +14,10 @@ L'appli lit la pédale, le régime et la vitesse sur la prise OBD2 (adaptateur B
 
 ## Installation
 
-1. Installe l'APK sur le téléphone.
+1. Installe l'APK sur le téléphone. https://github.com/poloseo-cmd/ioniq-n-lite/blob/main/IONIQ-N-Lite.apk 
 2. Dans Android Auto, active les sources inconnues (paramètres développeur d'Android Auto) si l'appli n'apparaît pas.
 3. Branche l'adaptateur OBD2, mets le contact, puis appuie sur **Lecture** dans IONIQ N Lite sur l'écran de la voiture.
 
-## Compilation
-
-Le projet se compile avec GitHub Actions (Gradle 8.9, JDK 17) à chaque envoi sur `main` ; l'APK non signé est publié sur la branche `builds`.
-
-La page de l'appli est livrée chiffrée (`app/src/main/assets/n.bin`). Une partie de la clé n'est pas dans le code : elle est fournie au moment de la compilation par le secret GitHub `NLITE_KEY`. Sans ce secret, l'appli se compile mais n'affiche rien.
 
 ## Auteur
 
