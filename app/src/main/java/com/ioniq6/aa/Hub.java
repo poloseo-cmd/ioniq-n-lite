@@ -48,6 +48,15 @@ public final class Hub {
         if (svc != null) svc.shutdown();
         if (act != null) try { act.finishAndRemoveTask(); } catch (Exception ignored) {}
     };
+    static void quit(Context c) {
+        ui.removeCallbacks(idle);
+        try { destroyWeb(); } catch (Exception ignored) {}
+        try { Focus.drop(c); } catch (Exception ignored) {}
+        try { if (svc != null) svc.shutdown(); } catch (Exception ignored) {}
+        try { if (act != null) act.finishAndRemoveTask(); } catch (Exception ignored) {}
+        ui.postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()), 600);   // plus rien ne tourne
+    }
+
     static void idleCheck(Context c) { appCtx0 = c.getApplicationContext(); ui.removeCallbacks(idle); ui.postDelayed(idle, 120000); }
     static void idleCancel() { ui.removeCallbacks(idle); }
     static boolean noScreen() { return act == null || act.isFinishing() || !visible || onCar; }

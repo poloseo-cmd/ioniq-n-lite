@@ -9,6 +9,9 @@ public class AABridge {
     boolean wasOn;
     AABridge(Context c) { ctx = c.getApplicationContext(); }
 
+    /** Croix de l'appli : tout fermer (son, OBD2, lecteur, écran, processus). */
+    @JavascriptInterface public void quit() { Hub.ui.post(() -> Hub.quit(ctx)); }
+
     @JavascriptInterface public void state(final String json) {
         if (json == null || json.equals(Hub.lastState)) return;
         Hub.lastState = json;

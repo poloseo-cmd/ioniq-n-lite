@@ -6,8 +6,8 @@ android {
     applicationId 'com.ioniq6.nlite'
     minSdk 24
     targetSdk 34
-    versionCode 7
-    versionName '1.6'
+    versionCode 8
+    versionName '1.7'
     buildConfigField 'String', 'NK', '"' + (System.getenv('NLITE_KEY') ?: '') + '"'
   }
   buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
