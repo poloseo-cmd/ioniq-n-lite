@@ -188,6 +188,12 @@ public class AAService extends MediaBrowserServiceCompat {
         } catch (Exception ignored) {}
     }
 
+    /** Plus rien ne tourne : notification retirée, lecteur inactif, service arrêté. */
+    void shutdown() {
+        try { if (fg) { stopForeground(true); fg = false; } ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancel(1); ses.setActive(false); } catch (Exception ignored) {}
+        stopSelf();
+    }
+
     @Override public void onDestroy() {
         if (Hub.svc == this) Hub.svc = null;
         try { ses.setActive(false); ses.release(); } catch (Exception ignored) {}

@@ -15,7 +15,7 @@ public class AABridge {
         final boolean on = json.contains("\"on\":true");
         Hub.ui.post(() -> {
             /* son lancé (bouton du téléphone ou d'Android Auto) : la voiture passe sur le téléphone */
-            if (on != wasOn) { wasOn = on; if (on) Focus.take(ctx); else Focus.drop(ctx); }
+            if (on != wasOn) { wasOn = on; if (on) { Focus.take(ctx); Hub.idleCancel(); } else { Focus.drop(ctx); Hub.idleCheck(ctx); } }
             if (Hub.svc != null) Hub.svc.apply(json);
         });
     }

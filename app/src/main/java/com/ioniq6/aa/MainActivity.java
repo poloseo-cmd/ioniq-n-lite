@@ -54,8 +54,8 @@ public class MainActivity extends Activity {
         }
     }
 
-    @Override protected void onResume() { super.onResume(); Hub.visible = true; }
-    @Override protected void onPause() { Hub.visible = false; super.onPause(); }
+    @Override protected void onResume() { super.onResume(); Hub.visible = true; Hub.idleCancel(); if (Hub.web == null) Hub.attach(root, this); }
+    @Override protected void onPause() { Hub.visible = false; Hub.idleCheck(this); super.onPause(); }
 
     @Override public void onBackPressed() {
         if (!Hub.onCar && Hub.web != null && Hub.web.canGoBack()) Hub.web.goBack(); else moveTaskToBack(true);   // le son continue

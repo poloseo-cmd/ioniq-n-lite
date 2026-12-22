@@ -37,6 +37,19 @@ public final class Hub {
 
     /** Personne ne regarde l'écran du téléphone (appli fermée, ou affichage sur la voiture). */
     static volatile boolean visible;
+
+    /* appli inutilisée (son coupé et écran fermé) : au bout de 2 min tout s'arrête, rien ne reste en arrière-plan */
+    static Context appCtx0;
+    static final Runnable idle = () -> {
+        boolean on = lastState != null && lastState.contains("\"on\":true");
+        if (on || visible) return;
+        destroyWeb();
+        if (appCtx0 != null) Focus.drop(appCtx0);
+        if (svc != null) svc.shutdown();
+        if (act != null) try { act.finishAndRemoveTask(); } catch (Exception ignored) {}
+    };
+    static void idleCheck(Context c) { appCtx0 = c.getApplicationContext(); ui.removeCallbacks(idle); ui.postDelayed(idle, 120000); }
+    static void idleCancel() { ui.removeCallbacks(idle); }
     static boolean noScreen() { return act == null || act.isFinishing() || !visible || onCar; }
 
     /** Exécute du JavaScript dans la page (thread principal). */
